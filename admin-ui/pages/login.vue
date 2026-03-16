@@ -1,5 +1,5 @@
 <template>
-  <div class="min-h-screen flex items-center justify-center bg-gray-100">
+  <div class="min-h-screen flex items-center justify-center bg-gray-900">
     <div class="bg-white rounded-lg shadow-lg p-8 w-full max-w-sm">
       <h1 class="text-xl font-bold mb-1">
         <span class="text-arbor-600">Arbor</span> Admin

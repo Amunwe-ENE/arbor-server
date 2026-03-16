@@ -5,7 +5,7 @@
       <h2 class="text-2xl font-bold">New Policy</h2>
     </div>
 
-    <div class="grid grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Left: Form / Code -->
       <div class="space-y-4">
         <div class="flex gap-2 mb-2">

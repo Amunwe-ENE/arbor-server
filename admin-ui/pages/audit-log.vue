@@ -18,6 +18,7 @@
 
     <!-- Table -->
     <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="bg-gray-50 text-left text-gray-500">
           <tr>
@@ -56,6 +57,7 @@
         </tbody>
       </table>
 
+      </div>
       <!-- Pagination -->
       <div class="px-4 py-3 border-t flex items-center justify-between text-sm text-gray-500">
         <span>{{ total }} total entries</span>

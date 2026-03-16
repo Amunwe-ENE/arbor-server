@@ -1,5 +1,6 @@
 <template>
-  <div v-if="policy">
+  <div v-if="loading" class="text-center text-gray-400 py-12">Loading policy...</div>
+  <div v-else-if="policy">
     <div class="flex items-center gap-3 mb-6">
       <NuxtLink to="/policies" class="text-gray-400 hover:text-gray-600">&larr;</NuxtLink>
       <h2 class="text-2xl font-bold">{{ policy.name }}</h2>
@@ -11,7 +12,7 @@
       </span>
     </div>
 
-    <div class="grid grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Left: Edit form -->
       <div class="space-y-4">
         <div class="bg-white rounded-lg shadow p-4 space-y-3">
@@ -75,10 +76,17 @@ const policy = ref<any>(null);
 const tagsInput = ref('');
 const error = ref('');
 const success = ref('');
+const loading = ref(true);
 
 onMounted(async () => {
-  policy.value = await policiesApi.get(route.params.id as string);
-  tagsInput.value = policy.value.tags.join(', ');
+  try {
+    policy.value = await policiesApi.get(route.params.id as string);
+    tagsInput.value = policy.value.tags.join(', ');
+  } catch (err) {
+    console.error('Failed to load policy', err);
+  } finally {
+    loading.value = false;
+  }
 });
 
 watch(tagsInput, (v) => {

@@ -2,7 +2,7 @@
   <div>
     <h2 class="text-2xl font-bold mb-6">Test Bench</h2>
 
-    <div class="grid grid-cols-2 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
       <!-- Left: Input -->
       <div class="space-y-4">
         <div class="bg-white rounded-lg shadow p-4 space-y-3">

@@ -22,8 +22,11 @@
       </select>
     </div>
 
+    <div v-if="loading" class="bg-white rounded-lg shadow p-12 text-center text-gray-400">Loading policies...</div>
+
     <!-- Table -->
-    <div class="bg-white rounded-lg shadow overflow-hidden">
+    <div v-else class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="overflow-x-auto">
       <table class="w-full text-sm">
         <thead class="bg-gray-50 text-left text-gray-500">
           <tr>
@@ -87,6 +90,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
   </div>
 </template>
@@ -94,6 +98,7 @@
 <script setup lang="ts">
 const policiesApi = usePolicies();
 const allPolicies = ref<any[]>([]);
+const loading = ref(true);
 const search = ref('');
 const activeFilter = ref('');
 
@@ -111,6 +116,8 @@ async function load() {
     allPolicies.value = await policiesApi.list();
   } catch (err) {
     console.error('Failed to load policies', err);
+  } finally {
+    loading.value = false;
   }
 }
 
