@@ -11,7 +11,6 @@ export interface EvaluateInput {
   context: Record<string, any>;
   entities: CedarEntity[];
   policies: string;
-  schema?: string;
 }
 
 export interface EvaluateResult {

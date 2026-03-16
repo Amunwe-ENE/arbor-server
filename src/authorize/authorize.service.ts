@@ -70,9 +70,6 @@ export class AuthorizeService {
     const start = Date.now();
 
     const policies = this.policiesService.getCachedPolicies();
-    const schema = this.config.get('VALIDATE_ENTITIES_AGAINST_SCHEMA') === 'true'
-      ? this.schemaService.getCachedSchema()
-      : undefined;
 
     const result = this.cedarService.evaluate({
       principal: request.principal,
@@ -81,7 +78,6 @@ export class AuthorizeService {
       context: request.context,
       entities: request.entities,
       policies,
-      schema,
     });
 
     const contextHash = sha256(JSON.stringify(sortKeys(request.context)));

@@ -56,7 +56,7 @@ SCHEMA_BODY=$(curl -s -w "\n%{http_code}" -X PUT "$BASE_URL/schema" \
   -H "Content-Type: application/json" \
   -H "x-api-key: $API_KEY" \
   -d '{
-    "schemaText": "{\"\":{\"entityTypes\":{\"Customer\":{\"shape\":{\"type\":\"Record\",\"attributes\":{\"verified\":{\"type\":\"Boolean\"},\"dailyLimit\":{\"type\":\"Long\"}}}},\"CustomerGroup\":{},\"StaffMember\":{\"shape\":{\"type\":\"Record\",\"attributes\":{\"department\":{\"type\":\"String\"}}}},\"StaffRole\":{},\"Payment\":{\"shape\":{\"type\":\"Record\",\"attributes\":{\"amount\":{\"type\":\"Long\"},\"status\":{\"type\":\"String\"}}}}},\"actions\":{\"createPayment\":{\"appliesTo\":{\"principalTypes\":[\"Customer\",\"StaffMember\"],\"resourceTypes\":[\"Payment\"]}},\"viewPayment\":{\"appliesTo\":{\"principalTypes\":[\"Customer\",\"StaffMember\"],\"resourceTypes\":[\"Payment\"]}},\"refundPayment\":{\"appliesTo\":{\"principalTypes\":[\"StaffMember\"],\"resourceTypes\":[\"Payment\"]}}}}}",
+    "schemaText": "entity Customer { verified: Bool, dailyLimit: Long }; entity CustomerGroup {}; entity StaffMember { department: String }; entity StaffRole {}; entity Payment { amount: Long, status: String }; action createPayment appliesTo { principal: [Customer, StaffMember], resource: Payment }; action viewPayment appliesTo { principal: [Customer, StaffMember], resource: Payment }; action refundPayment appliesTo { principal: StaffMember, resource: Payment };",
     "updatedBy": "e2e-test"
   }')
 STATUS=$(echo "$SCHEMA_BODY" | tail -1)

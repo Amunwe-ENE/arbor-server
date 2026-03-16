@@ -39,7 +39,6 @@ export class CedarService implements OnModuleInit {
       context: input.context,
       policies: this.toPolicySet(input.policies),
       entities: input.entities,
-      schema: input.schema ? { json: this.parseSchemaJson(input.schema) } : undefined,
     };
 
     const result = this.cedarWasm.isAuthorized(call);
@@ -64,21 +63,27 @@ export class CedarService implements OnModuleInit {
     return { staticPolicies: policyText, templates: {}, templateLinks: [] };
   }
 
-  private parseSchemaJson(schemaText: string): any {
-    const parsed = JSON.parse(schemaText);
-    // Cedar 4.x flat format — unwrap legacy {"": {...}} namespace wrapper
-    if (parsed[''] && typeof parsed[''] === 'object') {
-      return parsed[''];
-    }
-    return parsed;
+  validatePolicy(policyText: string, _schemaText?: string): ValidationResult {
+    // Cedar 4.x WASM validate() only accepts JSON schema, which auto-namespaces
+    // entity types (e.g. json::Customer), conflicting with unqualified policy types.
+    // Parse validation catches syntax errors; schema-aware validation is not
+    // supported in Cedar WASM 4.x without namespaced policies.
+    return this.checkParse(policyText);
   }
 
-  validatePolicy(policyText: string, _schemaText?: string): ValidationResult {
-    // Cedar 4.x JSON schema assigns a namespace (e.g. "json::") to entity types,
-    // which conflicts with policies using unqualified types. Parse validation is
-    // always enforced; schema-level validation is deferred to isAuthorized at
-    // evaluation time when VALIDATE_ENTITIES_AGAINST_SCHEMA is enabled.
-    return this.checkParse(policyText);
+  checkParseSchema(schemaText: string): ValidationResult {
+    try {
+      const result = this.cedarWasm.checkParseSchema(schemaText);
+      if (result.type !== 'success') {
+        return {
+          valid: false,
+          errors: result.errors?.map((e: any) => e.message ?? String(e)) ?? ['Schema parse error'],
+        };
+      }
+      return { valid: true, errors: [] };
+    } catch (err: any) {
+      return { valid: false, errors: [err.message ?? 'Unknown error'] };
+    }
   }
 
   checkParse(policyText: string): ValidationResult {

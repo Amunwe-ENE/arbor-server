@@ -1,8 +1,9 @@
-import { Injectable, Logger, OnModuleInit } from '@nestjs/common';
+import { Injectable, Logger, OnModuleInit, BadRequestException, Inject, forwardRef } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
 import { CedarSchema } from './schema.entity';
 import { UpdateSchemaDto } from './dto/update-schema.dto';
+import { CedarService } from '../cedar/cedar.service';
 
 @Injectable()
 export class SchemaService implements OnModuleInit {
@@ -12,6 +13,8 @@ export class SchemaService implements OnModuleInit {
   constructor(
     @InjectRepository(CedarSchema)
     private readonly schemaRepo: Repository<CedarSchema>,
+    @Inject(forwardRef(() => CedarService))
+    private readonly cedarService: CedarService,
   ) {}
 
   async onModuleInit() {
@@ -24,6 +27,14 @@ export class SchemaService implements OnModuleInit {
   }
 
   async update(dto: UpdateSchemaDto): Promise<CedarSchema> {
+    const parseResult = this.cedarService.checkParseSchema(dto.schemaText);
+    if (!parseResult.valid) {
+      throw new BadRequestException({
+        message: 'Invalid Cedar schema',
+        errors: parseResult.errors,
+      });
+    }
+
     let schema = await this.get();
 
     if (schema) {
