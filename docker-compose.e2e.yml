@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: authz
+      POSTGRES_USER: authz
+      POSTGRES_PASSWORD: testpass
+    networks:
+      - authz-e2e
+    healthcheck:
+      test: pg_isready -U authz
+      interval: 3s
+      retries: 10
+
+  server:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: authz
+      DATABASE_USER: authz
+      DATABASE_PASSWORD: testpass
+      AUTHZ_KEY_ID: key-e2e
+      AUTHZ_DECISION_TTL_SECONDS: 5
+      ADMIN_AUTH_MODE: api_key
+      ADMIN_API_KEY: test-admin-key
+      PORT: 3100
+    ports:
+      - "3100:3100"
+    networks:
+      - authz-e2e
+
+networks:
+  authz-e2e:

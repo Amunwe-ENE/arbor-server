@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+keys/
+*.pem
+admin-ui/.nuxt/
+admin-ui/.output/
+admin-ui/node_modules/

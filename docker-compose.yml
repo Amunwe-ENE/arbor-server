@@ -1,0 +1,57 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-authz}
+      POSTGRES_USER: ${DATABASE_USER:-authz}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:?required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - authz-internal
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    healthcheck:
+      test: pg_isready -U ${DATABASE_USER:-authz}
+      interval: 5s
+      retries: 5
+
+  server:
+    build: .
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME:-authz}
+      DATABASE_USER: ${DATABASE_USER:-authz}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:?required}
+      AUTHZ_KEY_ID: ${AUTHZ_KEY_ID:-key-001}
+      AUTHZ_DECISION_TTL_SECONDS: ${AUTHZ_DECISION_TTL_SECONDS:-5}
+      ADMIN_AUTH_MODE: ${ADMIN_AUTH_MODE:-api_key}
+      ADMIN_API_KEY: ${ADMIN_API_KEY:?required}
+      AUTHZ_PRIVATE_KEY_FILE: /run/secrets/authz-private-key
+      AUTHZ_PUBLIC_KEY_FILE: /run/secrets/authz-public-key
+      PORT: 3100
+    secrets:
+      - authz-private-key
+      - authz-public-key
+    ports:
+      - "${AUTHZ_PORT:-3100}:3100"
+    networks:
+      - authz-internal
+
+volumes:
+  pgdata:
+
+networks:
+  authz-internal:
+
+secrets:
+  authz-private-key:
+    file: ${AUTHZ_PRIVATE_KEY_FILE:-./keys/authz-private.pem}
+  authz-public-key:
+    file: ${AUTHZ_PUBLIC_KEY_FILE:-./keys/authz-public.pem}
