@@ -84,7 +84,7 @@ export class CedarService implements OnModuleInit {
   checkParse(policyText: string): ValidationResult {
     try {
       const result = this.cedarWasm.checkParsePolicySet(this.toPolicySet(policyText));
-      if (result.type === 'error') {
+      if (result.type !== 'success') {
         return {
           valid: false,
           errors: result.errors?.map((e: any) => e.message ?? String(e)) ?? ['Parse error'],
