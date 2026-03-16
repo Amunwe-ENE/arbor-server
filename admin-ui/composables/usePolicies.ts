@@ -43,17 +43,17 @@ export function usePolicies() {
   }
 
   async function create(dto: CreatePolicyDto): Promise<Policy> {
-    return api<Policy>('/policies', { method: 'POST', body: JSON.stringify(dto) });
+    return api<Policy>('/policies', { method: 'POST', body: dto });
   }
 
   async function update(id: string, dto: UpdatePolicyDto): Promise<Policy> {
-    return api<Policy>(`/policies/${id}`, { method: 'PUT', body: JSON.stringify(dto) });
+    return api<Policy>(`/policies/${id}`, { method: 'PUT', body: dto });
   }
 
   async function toggle(id: string, isActive: boolean): Promise<Policy> {
     return api<Policy>(`/policies/${id}/toggle`, {
       method: 'PATCH',
-      body: JSON.stringify({ isActive }),
+      body: { isActive },
     });
   }
 
@@ -64,7 +64,7 @@ export function usePolicies() {
   async function validate(policyText: string): Promise<{ valid: boolean; errors: string[] }> {
     return api('/policies/validate', {
       method: 'POST',
-      body: JSON.stringify({ policyText }),
+      body: { policyText },
     });
   }
 

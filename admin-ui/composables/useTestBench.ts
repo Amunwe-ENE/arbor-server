@@ -18,7 +18,7 @@ export function useTestBench() {
   }): Promise<TestResult> {
     return api<TestResult>('/test-authz', {
       method: 'POST',
-      body: JSON.stringify(request),
+      body: request,
     });
   }
 

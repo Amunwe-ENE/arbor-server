@@ -15,7 +15,7 @@ export function useSchema() {
   async function update(schemaText: string, updatedBy?: string): Promise<CedarSchema> {
     return api<CedarSchema>('/schema', {
       method: 'PUT',
-      body: JSON.stringify({ schemaText, updatedBy }),
+      body: { schemaText, updatedBy },
     });
   }
 

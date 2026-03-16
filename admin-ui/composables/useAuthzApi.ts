@@ -11,10 +11,10 @@ export function useAuthzApi() {
     return h;
   }
 
-  async function api<T>(path: string, opts: RequestInit = {}): Promise<T> {
+  async function api<T>(path: string, opts: any = {}): Promise<T> {
     const res = await $fetch<T>(`${baseUrl}${path}`, {
       ...opts,
-      headers: { ...headers(), ...(opts.headers as Record<string, string> || {}) },
+      headers: { ...headers(), ...(opts.headers || {}) },
     });
     return res;
   }
