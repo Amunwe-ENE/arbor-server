@@ -15,7 +15,9 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      apiBaseUrl: process.env.ARBOR_API_URL || 'http://localhost:3100',
+      // Set ARBOR_API_URL='' when bundling into the server image: the UI is then
+      // served same-origin, so requests should be relative. Unset (dev) keeps :3100.
+      apiBaseUrl: process.env.ARBOR_API_URL ?? 'http://localhost:3100',
     },
   },
 

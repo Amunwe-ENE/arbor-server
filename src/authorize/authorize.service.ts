@@ -1,6 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
 import * as crypto from 'crypto';
-import { v4 as uuidv4 } from 'uuid';
 import { CedarService } from '../cedar/cedar.service';
 import { PoliciesService } from '../policies/policies.service';
 import { SchemaService } from '../schema/schema.service';
@@ -82,7 +81,7 @@ export class AuthorizeService {
 
     const contextHash = sha256(JSON.stringify(sortKeys(request.context)));
     const entityHash = sha256(JSON.stringify(sortKeys(request.entities)));
-    const jti = uuidv4();
+    const jti = crypto.randomUUID();
 
     const token = this.signingService.sign({
       dec: result.decision,

@@ -1,0 +1,21 @@
+# Dependencies are installed inside the image via `npm ci`.
+node_modules
+admin-ui/node_modules
+test-consumer/node_modules
+
+# Build output is produced inside the image.
+dist
+admin-ui/.nuxt
+admin-ui/.output
+
+# Never ship signing keys or local config into a build context.
+keys
+*.pem
+.env
+.env.*
+!.env.example
+
+.git
+.github
+coverage
+*.log
