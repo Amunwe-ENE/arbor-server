@@ -40,10 +40,12 @@ async function handleLogin() {
     return;
   }
 
-  // Test the key by calling /health (or /policies)
-  const config = useRuntimeConfig();
+  // Test the key against the real API. Going through useAuthzApi keeps the URL
+  // resolution in one place; building it inline here previously resolved to the
+  // admin UI's own /admin/policies route, which returns HTML 200 for any key.
+  const { api } = useAuthzApi();
   try {
-    await $fetch(`${config.public.apiBaseUrl}/policies`, {
+    await api('/policies', {
       headers: { 'x-api-key': key.value },
     });
     apiKeyCookie.value = key.value;
