@@ -19,7 +19,8 @@ export class AuditLog {
   @Column({ length: 512 })
   resource: string;
 
-  @Column({ name: 'context_hash', length: 64 })
+  // Algorithm-prefixed digest, e.g. "sha256:<64 hex>" (71 chars).
+  @Column({ name: 'context_hash', length: 255 })
   contextHash: string;
 
   @Column({ length: 10 })
